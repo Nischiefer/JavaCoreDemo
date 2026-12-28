@@ -1,0 +1,11 @@
+# Compiled class files and build folders
+bin/
+target/
+build/
+*.class
+
+# Eclipse metadata files
+.project
+.classpath
+.settings/
+.metadata/
