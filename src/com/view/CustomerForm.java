@@ -51,7 +51,7 @@ public class CustomerForm extends JFrame {
 	 */
 	public CustomerForm() {
 		setTitle("Customer Form");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 471, 422);
 		contentPane = new JPanel();
 		contentPane.setBackground(new Color(135, 135, 135));

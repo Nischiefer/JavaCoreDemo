@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -58,6 +59,7 @@ public class CustomerServiceImpl implements CustomerService{
 
 	@Override
 	public List<Customer> getAllCustomer() {
+		List<Customer> clist = new ArrayList<>();
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/nisjava_db","root","$NisDB$1");
@@ -67,12 +69,21 @@ public class CustomerServiceImpl implements CustomerService{
 			ResultSet rs = stm.executeQuery(sql);
 			
 			while(rs.next()) {
-				System.out.println("ID = " + rs.getInt("id"));
-				System.out.println("FNAME = " + rs.getString("fname"));
-				System.out.println("LNAME = " + rs.getString("lname"));
-				System.out.println("Age = " + rs.getInt("age"));
-				System.out.println("City = " + rs.getString("city"));
-				System.out.println("--------------");
+//				System.out.println("ID = " + rs.getInt("id"));
+//				System.out.println("FNAME = " + rs.getString("fname"));
+//				System.out.println("LNAME = " + rs.getString("lname"));
+//				System.out.println("Age = " + rs.getInt("age"));
+//				System.out.println("City = " + rs.getString("city"));
+//				System.out.println("--------------");
+				
+				Customer c = new Customer();
+				c.setId(rs.getInt("id"));
+				c.setFname(rs.getString("fname"));
+				c.setLname(rs.getString("lname"));
+				c.setAge(rs.getInt("age"));
+				c.setCity(rs.getString("city"));
+				
+				clist.add(c);
 			}
 			
 			
@@ -80,7 +91,7 @@ public class CustomerServiceImpl implements CustomerService{
 
 			e.printStackTrace();
 		}
-		return null;
+		return clist;
 	}
 
 	@Override
@@ -135,6 +146,44 @@ public class CustomerServiceImpl implements CustomerService{
 			e.printStackTrace();
 		}
 		
+	}
+
+	@Override
+	public List<Customer> searchCustomer(String sdata) {
+		List<Customer> clist = new ArrayList<>();
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/nisjava_db","root","$NisDB$1");
+			
+			String sql = "select * from customer where fname like '%"+sdata+"%' OR city like '%"+sdata+"%'  ";
+			Statement stm = con.createStatement();
+			ResultSet rs = stm.executeQuery(sql);
+			
+			while(rs.next()) {
+//				System.out.println("ID = " + rs.getInt("id"));
+//				System.out.println("FNAME = " + rs.getString("fname"));
+//				System.out.println("LNAME = " + rs.getString("lname"));
+//				System.out.println("Age = " + rs.getInt("age"));
+//				System.out.println("City = " + rs.getString("city"));
+//				System.out.println("--------------");
+				
+				Customer c = new Customer();
+				c.setId(rs.getInt("id"));
+				c.setFname(rs.getString("fname"));
+				c.setLname(rs.getString("lname"));
+				c.setAge(rs.getInt("age"));
+				c.setCity(rs.getString("city"));
+				
+				clist.add(c);
+			}
+			
+			
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+		return clist;
+	
 	}
 
 }
