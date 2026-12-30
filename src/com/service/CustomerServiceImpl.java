@@ -125,7 +125,7 @@ public class CustomerServiceImpl implements CustomerService{
 	}
 
 	@Override
-	public void updateCostomer(Customer cust) {
+	public void updateCustomer(Customer cust) {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/nisjava_db","root","$NisDB$1");

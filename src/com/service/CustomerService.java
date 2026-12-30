@@ -12,7 +12,7 @@ public interface CustomerService {
 	
 	Customer getCustomerById(int id);
 	
-	void updateCostomer(Customer cust);
+	void updateCustomer(Customer cust);
 	List<Customer> searchCustomer(String sdata);
 	
 	

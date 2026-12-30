@@ -21,6 +21,15 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.print.PrinterException;
+
+import javax.swing.JComboBox;
+import javax.swing.DefaultComboBoxModel;
+
+import javax.print.attribute.HashPrintRequestAttributeSet;
+import javax.print.attribute.PrintRequestAttributeSet;
+import javax.print.attribute.standard.DialogTypeSelection;
+
 
 public class CustomerListForm extends JFrame {
 
@@ -32,6 +41,13 @@ public class CustomerListForm extends JFrame {
 	private JButton btnNewButton_2;
 	private JLabel lblNewLabel;
 	private JTextField searchTxt;
+	private JTextField fnameTxt;
+	private JTextField lnameTxt;
+	private JTextField ageTxt;
+	private int id;
+	private JButton btnNewButton_5;
+	
+	
 
 	/**
 	 * Launch the application.
@@ -55,7 +71,7 @@ public class CustomerListForm extends JFrame {
 	public CustomerListForm() {
 		setTitle("Customer List");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 574, 433);
+		setBounds(100, 100, 836, 463);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -96,7 +112,7 @@ public class CustomerListForm extends JFrame {
 				
 			}
 		});
-		btnNewButton.setBounds(213, 330, 144, 37);
+		btnNewButton.setBounds(129, 330, 144, 37);
 		contentPane.add(btnNewButton);
 		
 		btnNewButton_1 = new JButton("Add New");
@@ -147,9 +163,119 @@ public class CustomerListForm extends JFrame {
 		searchTxt.setBounds(413, 25, 130, 26);
 		contentPane.add(searchTxt);
 		searchTxt.setColumns(10);
+		
+		fnameTxt = new JTextField();
+		fnameTxt.setBounds(642, 106, 130, 26);
+		contentPane.add(fnameTxt);
+		fnameTxt.setColumns(10);
+		
+		JLabel lblNewLabel_1 = new JLabel("First Name");
+		lblNewLabel_1.setBounds(556, 111, 90, 16);
+		contentPane.add(lblNewLabel_1);
+		
+		JLabel lblNewLabel_1_1 = new JLabel("Last Name");
+		lblNewLabel_1_1.setBounds(556, 149, 90, 16);
+		contentPane.add(lblNewLabel_1_1);
+		
+		lnameTxt = new JTextField();
+		lnameTxt.setColumns(10);
+		lnameTxt.setBounds(642, 144, 130, 26);
+		contentPane.add(lnameTxt);
+		
+		JLabel lblNewLabel_1_1_1 = new JLabel("Age");
+		lblNewLabel_1_1_1.setBounds(568, 197, 90, 16);
+		contentPane.add(lblNewLabel_1_1_1);
+		
+		ageTxt = new JTextField();
+		ageTxt.setColumns(10);
+		ageTxt.setBounds(642, 192, 130, 26);
+		contentPane.add(ageTxt);
+		
+		JLabel lblNewLabel_1_1_1_1 = new JLabel("City");
+		lblNewLabel_1_1_1_1.setBounds(556, 241, 90, 16);
+		contentPane.add(lblNewLabel_1_1_1_1);
+		
+		JComboBox<String> cityTxt = new JComboBox<>();
+		cityTxt.setModel(new DefaultComboBoxModel<String>(new String[] {"Select", "KTM", "Pokhara", "Dharan", "Delhi", "Dhangadhi", "Butwal"}));
+		cityTxt.setBounds(642, 242, 130, 37);
+		contentPane.add(cityTxt);
+
+		
+		JButton btnNewButton_3 = new JButton("Update");
+		btnNewButton_3.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Customer c = new Customer();
+				
+				c.setId(id);
+				c.setFname(fnameTxt.getText());
+				c.setLname(lnameTxt.getText());
+				c.setAge(Integer.parseInt(ageTxt.getText()));
+				c.setCity(cityTxt.getSelectedItem().toString());
+				
+				
+				CustomerService service = new CustomerServiceImpl();
+				service.updateCustomer(c);
+				
+				JOptionPane.showMessageDialog(null, "Update Successful");
+				
+				//display data after delete 
+				displayData();
+				
+				//Clearing the Form After the update!!
+				fnameTxt.setText("");
+				lnameTxt.setText("");
+				ageTxt.setText("");
+				cityTxt.setSelectedIndex(0);
+				id = 0;
+				
+			}
+		});
+		btnNewButton_3.setBounds(599, 322, 144, 45);
+		contentPane.add(btnNewButton_3);
+		
+		JButton btnNewButton_4 = new JButton("Edit");
+		btnNewButton_4.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				if(table.getSelectedRow()<0) {
+					JOptionPane.showMessageDialog(null,"Select any row");
+					return;
+				}
+
+				int srow = table.getSelectedRow();
+				id = (int)table.getModel().getValueAt(srow, 0);
+				
+				fnameTxt.setText(table.getModel().getValueAt(srow, 1).toString());
+				lnameTxt.setText(table.getModel().getValueAt(srow, 2).toString());
+				ageTxt.setText(table.getModel().getValueAt(srow, 4).toString());
+				cityTxt.setSelectedItem(table.getModel().getValueAt(srow, 3));
+				
+			}
+			
+		});
+		btnNewButton_4.setBounds(324, 326, 144, 45);
+		contentPane.add(btnNewButton_4);
+		
+		btnNewButton_5 = new JButton("Print");
+		btnNewButton_5.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+					PrintRequestAttributeSet attr = new HashPrintRequestAttributeSet();
+					attr.add(DialogTypeSelection.NATIVE);
+					table.print(JTable.PrintMode.FIT_WIDTH, null, null, true, attr, true);
+				} catch (PrinterException e1) {
+					JOptionPane.showMessageDialog(null, "Print failed: " + e1.getMessage());
+					e1.printStackTrace();
+				}
+			} // <-- closes actionPerformed
+		}); // <-- closes addActionListener
+		btnNewButton_5.setBounds(249, 379, 117, 29);
+		contentPane.add(btnNewButton_5);
 		displayData();
 
-	}
+	} // <-- closes CustomerListForm() constructor
+
+
 	
 	//display db data in Jtable
 	void displayData() {
@@ -164,7 +290,4 @@ public class CustomerListForm extends JFrame {
 			tmodel.addRow(new Object[] {c.getId(),c.getFname(),c.getLname(),c.getCity(),c.getAge()});
 		}
 	}
-	
-	
-	
 }

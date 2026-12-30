@@ -73,9 +73,9 @@ public class CustomerView {
 		 Customer c = service.getCustomerById(3);
 		 
 		 c.setAge(65);
-		 c.setCity("Tokyo");
+		 c.setCity("Butwal");
 		 
-		 service.updateCostomer(c);
+		 service.updateCustomer(c);
 		 
 	 }
 	 

@@ -96,9 +96,10 @@ public class CustomerForm extends JFrame {
 		contentPane.add(lblNewLabel_4);
 		
 		JComboBox<String> cityTxt = new JComboBox<>();
-		cityTxt.setModel(new DefaultComboBoxModel<>(new String[] {"Select", "KTM", "Pokhara", "Dharan", "Delhi", "Dhangadhi"}));
+		cityTxt.setModel(new DefaultComboBoxModel<String>(new String[] {"Select", "KTM", "Pokhara", "Dharan", "Delhi", "Dhangadhi", "Butwal"}));
 		cityTxt.setBounds(206, 230, 184, 27);
 		contentPane.add(cityTxt);
+
 
 		
 		JButton btnNewButton = new JButton("Add Customer");
